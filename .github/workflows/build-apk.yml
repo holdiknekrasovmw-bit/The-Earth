@@ -14,10 +14,10 @@ jobs:
 
       - name: Move assets and prepare icon
         run: |
-          mkdir -p public/game/assets
-          mv art-* public/game/assets/ 2>/dev/null || true
           mkdir -p assets
           cp file_00000000e20c921081e798b4eeab00da.png assets/icon.png
+          mkdir -p public/game/assets
+          mv art-* bounce* core-* cover-* ending-* music-* opening-* paint-* physics-* play-* reflection-* small-* public/game/assets/ 2>/dev/null || true
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
