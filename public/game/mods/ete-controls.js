@@ -754,7 +754,7 @@
   function integrate() {
     const title = document.getElementById("menuOptions");
     if (title && !document.getElementById("ete-menuControls")) {
-      const b = button("ete ete-lang ete-menu", `${ICON.pad}<b>Control setup</b>`, () => openControls());
+      const b = button("ete ete-menu", `${ICON.pad}<b>Control setup</b>`, () => openControls());
       b.id = "ete-menuControls";
       b.setAttribute("aria-label", "Control setup");
       b.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && e.stopPropagation());
