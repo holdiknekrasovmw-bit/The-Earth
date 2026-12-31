@@ -45,6 +45,11 @@ jobs:
           echo "android.aaptOptions.noCompress = 'bin'" >> android/gradle.properties
           npx cap sync android
 
+      - name: Enable WebView Media Autoplay for Cutscenes
+        run: |
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java")
+          sed -i 's/super.onCreate(savedInstanceState);/super.onCreate(savedInstanceState);\n        this.bridge.getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false);/' "$MAIN_ACT"
+
       - name: Build Debug APK
         run: |
           cd android
@@ -56,4 +61,3 @@ jobs:
         with:
           name: EatTheEarth-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
