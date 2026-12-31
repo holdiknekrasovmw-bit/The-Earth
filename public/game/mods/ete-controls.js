@@ -731,7 +731,7 @@
       b.setAttribute("aria-label", label);
       b.setAttribute("aria-pressed", on);
       b.title = label;
-      const text = b.querySelector("b");
+      const text = b.querySelector("span");
       if (text) text.textContent = label;
     }
   }
@@ -754,14 +754,14 @@
   function integrate() {
     const title = document.getElementById("menuOptions");
     if (title && !document.getElementById("ete-menuControls")) {
-      const b = button("ete ete-menu", `${ICON.pad}<b>Control setup</b>`, () => openControls());
+      const b = button("ete ete-lang ete-menu", `${ICON.pad}<span>Control setup</span>`, () => openControls());
       b.id = "ete-menuControls";
       b.setAttribute("aria-label", "Control setup");
       b.addEventListener("keydown", (e) => (e.key === "Enter" || e.key === " ") && e.stopPropagation());
       title.append(b);
     }
     if (title && !document.getElementById("ete-menuFull")) {
-      title.append(fullButton("ete-menuFull", "ete ete-lang ete-menu", "<b></b>"));
+      title.append(fullButton("ete-menuFull", "ete ete-lang ete-menu", "<span></span>"));
       paintFull();
     }
     const system = document.querySelector("#play .utilities");
